@@ -1,0 +1,83 @@
+{% extends 'layout/base.html' %}
+{% block title %}Reserve a Court{% endblock %}
+{% block page_title %}Reserve a Court{% endblock %}
+{% block page_subtitle %}Book your pickleball court session{% endblock %}
+{% block content %}
+<div class="grid-2" style="align-items:start;">
+  <div class="card">
+    <div class="card-header"><h3>📅 Reservation Details</h3></div>
+    <div class="card-body">
+      <form method="POST" action="{% url 'add_reservation' %}">
+        {% csrf_token %}
+        <div class="form-group">
+          <label class="form-label">Select Court <span style="color:#ef4444;">*</span></label>
+          <select name="court_id" class="form-control" required id="courtSelect">
+            <option value="">-- Choose a Court --</option>
+            {% for court in courts %}
+              <option value="{{ court.court_id }}" {% if request.GET.court == court.court_id|stringformat:'s' %}selected{% endif %}>
+                Court #{{ court.court_number }} — {{ court.court_name }} (₱{{ court.hourly_rate }}/hr)
+              </option>
+            {% endfor %}
+          </select>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Reservation Date <span style="color:#ef4444;">*</span></label>
+          <input type="date" name="reservation_date" class="form-control" required min="{{ today|date:'Y-m-d' }}">
+        </div>
+        <div class="grid-2">
+          <div class="form-group">
+            <label class="form-label">Start Time <span style="color:#ef4444;">*</span></label>
+            <input type="time" name="start_time" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">End Time <span style="color:#ef4444;">*</span></label>
+            <input type="time" name="end_time" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Notes (optional)</label>
+          <textarea name="notes" class="form-control" rows="3" placeholder="Any special requests or notes..."></textarea>
+        </div>
+        <div style="display:flex;gap:10px;margin-top:8px;">
+          <button type="submit" class="btn btn-primary">✅ Confirm Reservation</button>
+          <a href="{% url 'courts_list' %}" class="btn btn-outline">Cancel</a>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div>
+    <div class="card" style="margin-bottom:16px;">
+      <div class="card-header"><h3>🏟️ Available Courts</h3></div>
+      <div style="display:flex;flex-direction:column;gap:0;">
+        {% for court in courts %}
+          <div style="display:flex;align-items:center;gap:12px;padding:12px 16px;border-bottom:1px solid #f1f5f9;cursor:pointer;transition:background 0.15s;"
+               onclick="document.getElementById('courtSelect').value='{{ court.court_id }}';"
+               onmouseover="this.style.background='#f8fafc'" onmouseout="this.style.background='white'">
+            {% if court.image %}
+              <img src="{{ court.image.url }}" alt="{{ court.court_name }}"
+                   style="width:64px;height:48px;object-fit:cover;border-radius:8px;flex-shrink:0;">
+            {% else %}
+              <div class="court-number-badge" style="width:48px;height:48px;font-size:1rem;flex-shrink:0;">{{ court.court_number }}</div>
+            {% endif %}
+            <div style="flex:1;min-width:0;">
+              <div style="font-weight:600;font-size:0.85rem;color:#1e293b;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">{{ court.court_name }}</div>
+              <div style="font-size:0.75rem;color:#64748b;">Court #{{ court.court_number }} · ₱{{ court.hourly_rate }}/hr</div>
+            </div>
+            <span class="badge badge-available" style="font-size:0.68rem;">🟢 Available Now</span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    <div style="background:#fffbeb;border:1.5px solid #fcd34d;border-radius:12px;padding:16px;">
+      <h4 style="font-size:0.88rem;font-weight:700;color:#92400e;margin-bottom:10px;">💡 Tips</h4>
+      <ul style="font-size:0.8rem;color:#92400e;line-height:2;padding-left:16px;">
+        <li>Click a court above to auto-select it</li>
+        <li>All courts are bookable for any future date</li>
+        <li>The system blocks overlapping time slots automatically</li>
+        <li>You can cancel active reservations from My Reservations</li>
+      </ul>
+    </div>
+  </div>
+</div>
+{% endblock %}

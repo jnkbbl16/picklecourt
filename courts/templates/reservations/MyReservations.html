@@ -1,0 +1,87 @@
+{% extends 'layout/base.html' %}
+{% load static %}
+{% block title %}My Reservations{% endblock %}
+{% block page_title %}My Reservations{% endblock %}
+{% block page_subtitle %}Manage all your court bookings{% endblock %}
+{% block content %}
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+  <div></div>
+  <a href="{% url 'add_reservation' %}" class="btn btn-primary"><i class="ph ph-list-plus"></i> New Reservation</a>
+</div>
+<div class="card">
+  <div class="card-header">
+    <h3><i class="ph ph-clock-counter-clockwise"></i> Reservation History</h3>
+    <span style="font-size:0.82rem;color:#64748b;">{{ reservations.paginator.count }} total</span>
+  </div>
+  {% if reservations %}
+    <div class="table-wrapper">
+      <table>
+        <thead>
+          <tr>
+            <th>#</th>
+            <th>Court</th>
+            <th>Date</th>
+            <th>Time</th>
+            <th>Status</th>
+            <th>Notes</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for r in reservations %}
+            <tr>
+              <td style="font-weight:600;color:#64748b;">#{{ r.reservation_id }}</td>
+              <td>
+                <div style="font-weight:600;">{{ r.court.court_name }}</div>
+                <div style="font-size:0.75rem;color:#94a3b8;">Court #{{ r.court.court_number }}</div>
+              </td>
+              <td>{{ r.reservation_date }}</td>
+              <td>{{ r.start_time }} – {{ r.end_time }}</td>
+              <td><span class="badge badge-{{ r.status }}">{{ r.get_status_display }}</span></td>
+              <td style="color:#64748b;font-size:0.82rem;">{{ r.notes|default:"—" }}</td>
+              <td>
+                {% if r.status == 'confirmed' or r.status == 'pending' %}
+                  <a href="{% url 'cancel_reservation' r.reservation_id %}"
+                  class="btn btn-danger btn-sm confirm-action"
+                  data-confirm="Cancel reservation #{{ r.reservation_id }}?">
+                  Cancel
+                </a>
+                {% else %}
+                  <span style="font-size:0.8rem;color:#94a3b8;">—</span>
+                {% endif %}
+              </td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+    <div class="pagination">
+      {% if reservations.has_previous %}
+        <a href="?page={{ reservations.previous_page_number }}">‹</a>
+      {% endif %}
+      {% for num in reservations.paginator.page_range %}
+        {% if reservations.number == num %}
+          <span class="current">{{ num }}</span>
+        {% else %}
+          <a href="?page={{ num }}">{{ num }}</a>
+        {% endif %}
+      {% endfor %}
+      {% if reservations.has_next %}
+        <a href="?page={{ reservations.next_page_number }}">›</a>
+      {% endif %}
+    </div>
+  {% else %}
+    <div class="card-body">
+      <div class="empty-state">
+        <div class="empty-icon"><i class="ph ph-clipboard"></i></div>
+        <h4>No reservations yet</h4>
+        <p>You haven't made any reservations. Book your first court now!</p>
+        <a href="{% url 'add_reservation' %}" class="btn btn-primary" style="margin-top:16px;"><i class="ph ph-calendar-plus"></i> Reserve a Court</a>
+      </div>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}
+{% block scripts %}
+<script src="{% static 'js/confirm_modal.js' %}"></script>
+{% endblock %}

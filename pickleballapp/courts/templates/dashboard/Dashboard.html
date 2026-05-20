@@ -1,0 +1,95 @@
+{% extends 'layout/base.html' %}
+{% block title %}Dashboard{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block page_subtitle %}Overview of court availability — {{ today }}{% endblock %}
+{% block content %}
+<div data-auto-refresh></div>
+<div class="grid-4" style="margin-bottom:28px;">
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#dcfce7;">🏟️</div>
+    <div class="stat-info">
+      <div class="value">{{ total_courts }}</div>
+      <div class="label">Total Courts</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#dcfce7;">✅</div>
+    <div class="stat-info">
+      <div class="value" style="color:#16a34a;">{{ available_courts }}</div>
+      <div class="label">Available Now</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#fee2e2;">🔴</div>
+    <div class="stat-info">
+      <div class="value" style="color:#dc2626;">{{ reserved_courts }}</div>
+      <div class="label">In Use Right Now</div>
+    </div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-icon" style="background:#dbeafe;">📋</div>
+    <div class="stat-info">
+      <div class="value" style="color:#2563eb;">{{ my_reservations }}</div>
+      <div class="label">My Reservations</div>
+    </div>
+  </div>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+  <div class="card-header">
+    <h3>🏟️ Our Courts</h3>
+    <a href="{% url 'add_reservation' %}" class="btn btn-primary btn-sm">➕ Reserve Now</a>
+  </div>
+  <div class="card-body">
+    {% if courts %}
+      <div class="grid-3">
+        {% for court in courts %}
+          <div class="court-card">
+            {% if court.image %}
+              <div style="height:160px;overflow:hidden;position:relative;border-radius:12px 12px 0 0;">
+                <img src="{{ court.image.url }}" alt="{{ court.court_name }}"
+                     style="width:100%;height:100%;object-fit:cover;">
+                <div style="position:absolute;top:8px;right:8px;">
+                  <span class="badge badge-{{ court.status }}">
+                    {% if court.status == 'maintenance' %}🟡 Under Maintenance{% elif court.status == 'available' %}🟢 Available Now{% else %}🔴 In Use Right Now{% endif %}
+                  </span>
+                </div>
+                <div style="position:absolute;bottom:0;left:0;right:0;padding:10px 14px;background:linear-gradient(transparent,rgba(0,0,0,0.7));">
+                  <div style="color:white;font-weight:700;font-size:0.9rem;">{{ court.court_name }}</div>
+                  <div style="color:rgba(255,255,255,0.8);font-size:0.75rem;">Court #{{ court.court_number }} · ₱{{ court.hourly_rate }}/hr</div>
+                </div>
+              </div>
+            {% else %}
+              <div class="court-card-header">
+                <div class="court-number-badge">{{ court.court_number }}</div>
+                <div>
+                  <div style="font-weight:700;font-size:0.95rem;color:#1e293b;">{{ court.court_name }}</div>
+                  <span class="badge badge-{{ court.status }}">{{ court.get_status_display }}</span>
+                </div>
+              </div>
+            {% endif %}
+            <div class="court-card-body" style="padding:14px;">
+              <a href="{% url 'add_reservation' %}?court={{ court.court_id }}" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;">
+                📅 Reserve
+              </a>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="empty-state">
+        <div class="empty-icon">🏟️</div>
+        <h4>No courts added yet</h4>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+<div style="background:#1a6b3c;border-radius:16px;padding:24px;display:flex;align-items:center;justify-content:space-between;color:white;">
+  <div>
+    <h3 style="font-size:1.1rem;font-weight:700;margin-bottom:4px;">Ready to play? 🏓</h3>
+    <p style="font-size:0.87rem;opacity:0.8;">Reserve a court now and enjoy pickleball!</p>
+  </div>
+  <a href="{% url 'add_reservation' %}" class="btn" style="background:#f59e0b;color:white;">📅 Make a Reservation</a>
+</div>
+{% endblock %}

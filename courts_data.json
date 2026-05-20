@@ -1,0 +1,100 @@
+[
+{
+  "model": "courts.users",
+  "pk": 1,
+  "fields": {
+    "full_name": "Demo Player",
+    "email": "demo@picklecourt.com",
+    "username": "demo",
+    "password": "pbkdf2_sha256$1200000$VJGVp9lPLoxsK9TbWkrIZf$uuk+7rXbBoNyknVfLYuvhA5ESVPsOjhvcm48ZIAERKs=",
+    "contact_number": "+63 912 345 6789",
+    "profile_picture": "",
+    "created_at": "2026-05-19T20:00:06.346Z",
+    "updated_at": "2026-05-20T11:28:33.803Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 1,
+  "fields": {
+    "court_name": "Comic Hero Court",
+    "court_number": 1,
+    "description": "A superhero-themed court bursting with Marvel and DC energy. Our most popular court!",
+    "status": "available",
+    "hourly_rate": "150.00",
+    "image": "courts/comic.png",
+    "created_at": "2026-05-19T20:00:05.508Z",
+    "updated_at": "2026-05-20T06:56:45.562Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 2,
+  "fields": {
+    "court_name": "Luxury Fashion Court",
+    "court_number": 2,
+    "description": "High-fashion themed court inspired by top runway brands. Play in style.",
+    "status": "available",
+    "hourly_rate": "100.00",
+    "image": "courts/fancy.png",
+    "created_at": "2026-05-19T20:00:05.515Z",
+    "updated_at": "2026-05-20T06:56:45.569Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 3,
+  "fields": {
+    "court_name": "Meme Battle Court",
+    "court_number": 3,
+    "description": "Internet culture meets pickleball. The most chaotic and fun court in the house.",
+    "status": "available",
+    "hourly_rate": "80.00",
+    "image": "courts/meme.png",
+    "created_at": "2026-05-19T20:00:05.520Z",
+    "updated_at": "2026-05-20T06:56:45.573Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 4,
+  "fields": {
+    "court_name": "NBA Court",
+    "court_number": 4,
+    "description": "Basketball legends-themed court with NBA branding and energy.",
+    "status": "available",
+    "hourly_rate": "200.00",
+    "image": "courts/nba.png",
+    "created_at": "2026-05-19T20:00:05.525Z",
+    "updated_at": "2026-05-20T06:56:45.576Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 5,
+  "fields": {
+    "court_name": "Beach Paradise Court",
+    "court_number": 5,
+    "description": "Tropical beach-themed court with a resort atmosphere.",
+    "status": "available",
+    "hourly_rate": "120.00",
+    "image": "courts/beach.png",
+    "created_at": "2026-05-19T20:00:05.530Z",
+    "updated_at": "2026-05-20T06:56:45.580Z"
+  }
+},
+{
+  "model": "courts.courts",
+  "pk": 6,
+  "fields": {
+    "court_name": "Neon Cyber Court",
+    "court_number": 6,
+    "description": "Futuristic neon circuit board court. Play like you're in the matrix.",
+    "status": "available",
+    "hourly_rate": "60.00",
+    "image": "courts/neon.png",
+    "created_at": "2026-05-19T20:00:05.534Z",
+    "updated_at": "2026-05-20T06:56:45.584Z"
+  }
+}
+]

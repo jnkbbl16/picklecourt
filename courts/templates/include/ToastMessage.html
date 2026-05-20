@@ -1,0 +1,11 @@
+{% if messages %}
+<div class="toast-container">
+  {% for message in messages %}
+    <div class="toast toast-{% if message.tags == 'error' %}error{% elif message.tags == 'warning' %}warning{% else %}success{% endif %}">
+      <span>{% if message.tags == 'error' %}❌{% elif message.tags == 'warning' %}⚠️{% else %}✅{% endif %}</span>
+      <span>{{ message }}</span>
+      <button class="toast-close" onclick="closeToast(this)">✕</button>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}

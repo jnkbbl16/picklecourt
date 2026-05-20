@@ -1,0 +1,95 @@
+{% extends 'layout/base.html' %}
+{% block title %}Courts{% endblock %}
+{% block page_title %}Court Availability{% endblock %}
+{% block page_subtitle %}Real-time status — courts are available unless currently in use{% endblock %}
+{% block content %}
+<div data-auto-refresh></div>
+<div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px;">
+  <div style="display:flex;gap:10px;">
+    <span class="badge badge-available" style="padding:8px 14px;font-size:0.8rem;">🟢 Available Now</span>
+    <span class="badge badge-reserved" style="padding:8px 14px;font-size:0.8rem;">🔴 In Use Right Now</span>
+    <span class="badge badge-maintenance" style="padding:8px 14px;font-size:0.8rem;">🟡 Maintenance</span>
+  </div>
+  <a href="{% url 'add_reservation' %}" class="btn btn-primary"><i class="ph ph-plus"></i> Reserve a Court</a>
+</div>
+
+{% if courts_data %}
+  <div class="grid-3">
+    {% for item in courts_data %}
+      {% with court=item.court %}
+      <div class="court-card">
+
+        {% if court.image %}
+          <div style="height:180px;overflow:hidden;position:relative;">
+            <img src="{{ court.image.url }}" alt="{{ court.court_name }}"
+                 style="width:100%;height:100%;object-fit:cover;display:block;">
+            
+            <div style="position:absolute;top:10px;right:10px;">
+              {% if court.status == 'maintenance' %}
+                <span class="badge badge-maintenance">🟡 Maintenance</span>
+              {% elif item.currently_occupied %}
+                <span class="badge badge-reserved">🔴 In Use Right Now</span>
+              {% else %}
+                <span class="badge badge-available">🟢 Available Now</span>
+              {% endif %}
+            </div>
+           
+            <div style="position:absolute;top:10px;left:10px;">
+              <div style="background:rgba(0,0,0,0.65);color:white;font-weight:800;font-size:0.8rem;padding:4px 10px;border-radius:8px;backdrop-filter:blur(4px);">
+                Court #{{ court.court_number }}
+              </div>
+            </div>
+          </div>
+        {% else %}
+          <div style="height:6px;background:{% if court.status == 'maintenance' %}#f59e0b{% elif item.currently_occupied %}#ef4444{% else %}#22c55e{% endif %};"></div>
+        {% endif %}
+
+        <div class="court-card-header" style="padding:16px 16px 8px;">
+          <div style="flex:1;">
+            <div style="font-weight:700;font-size:0.95rem;color:#1e293b;">{{ court.court_name }}</div>
+            <div style="font-size:0.75rem;color:#64748b;margin-top:2px;">₱{{ court.hourly_rate }}/hr</div>
+          </div>
+        </div>
+
+        <div class="court-card-body" style="padding:0 16px 16px;">
+          {% if court.description %}
+            <p style="font-size:0.8rem;color:#64748b;margin-bottom:10px;line-height:1.5;">{{ court.description }}</p>
+          {% endif %}
+
+          {% if item.upcoming_reservations %}
+            <div style="margin-bottom:12px;">
+              <div style="font-size:0.72rem;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#64748b;margin-bottom:6px;"><i class="ph ph-calendar"></i> Upcoming Bookings</div>
+              {% for r in item.upcoming_reservations %}
+                <div style="display:flex;align-items:center;gap:8px;padding:5px 8px;border-radius:7px;background:#fff1f2;margin-bottom:4px;font-size:0.76rem;">
+                  <span style="color:#ef4444;">●</span>
+                  <span style="font-weight:600;color:#1e293b;">{{ r.reservation_date }}</span>
+                  <span style="color:#64748b;">{{ r.start_time|time:"g:i A" }} – {{ r.end_time|time:"g:i A" }}</span>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <div style="font-size:0.78rem;color:#16a34a;font-weight:600;margin-bottom:12px;"><i class="ph ph-calendar-check"></i> No upcoming reservations</div>
+          {% endif %}
+
+          {% if court.status == 'maintenance' %}
+            <div class="btn btn-outline" style="width:100%;justify-content:center;cursor:default;opacity:0.6;">🔧 Under Maintenance</div>
+          {% else %}
+            <a href="{% url 'add_reservation' %}?court={{ court.court_id }}" class="btn btn-primary" style="width:100%;justify-content:center;">
+              <i class="ph ph-calendar-plus"></i> Reserve This Court
+            </a>
+          {% endif %}
+        </div>
+      </div>
+      {% endwith %}
+    {% endfor %}
+  </div>
+{% else %}
+  <div class="card"><div class="card-body">
+    <div class="empty-state">
+      <div class="empty-icon">🏟️</div>
+      <h4>No courts found</h4>
+      <p>Courts will appear here once set up.</p>
+    </div>
+  </div></div>
+{% endif %}
+{% endblock %}
